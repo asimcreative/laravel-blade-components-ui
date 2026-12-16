@@ -1,0 +1,20 @@
+/* Stylesheet for the static preview page only. */
+@import "tailwindcss" source(none);
+@import "../resources/css/ui.css";
+
+@source "./index.blade.php";
+@source "./examples.php";
+
+/* The preview has a theme switch, so dark mode follows a class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
+    }
+}
