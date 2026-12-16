@@ -1,0 +1,15 @@
+{
+    "name": "laravel-blade-components-ui-preview",
+    "private": true,
+    "description": "Builds the CSS for the static component preview page.",
+    "license": "MIT",
+    "scripts": {
+        "build:html": "php bin/build-preview.php",
+        "build:css": "tailwindcss -i preview/app.css -o assets/preview.css --minify",
+        "build": "npm run build:html && npm run build:css"
+    },
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.3.5",
+        "tailwindcss": "^4.3.5"
+    }
+}

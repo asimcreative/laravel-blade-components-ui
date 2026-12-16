@@ -1,0 +1,65 @@
+{
+    "name": "asimcreative/laravel-blade-components-ui",
+    "description": "Tailwind CSS 4 Blade component kit for Laravel: button, input, select, textarea, checkbox, alert, badge, card, modal (native dialog, no Alpine), dropdown, table, pagination, tabs and avatar, under the x-ui:: namespace with publishable views and dark mode.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "blade",
+        "components",
+        "tailwindcss",
+        "tailwind-css-4",
+        "ui-kit",
+        "dark-mode",
+        "no-javascript"
+    ],
+    "homepage": "https://asimcreative.github.io/laravel-blade-components-ui/",
+    "authors": [
+        {
+            "name": "Muhammad Asim Saleem",
+            "homepage": "https://www.asimsaleem.dev",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/asimcreative/laravel-blade-components-ui/issues",
+        "source": "https://github.com/asimcreative/laravel-blade-components-ui"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/pagination": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/view": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.0 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AsimCreative\\BladeUi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AsimCreative\\BladeUi\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "preview": "php bin/build-preview.php"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AsimCreative\\BladeUi\\BladeUiServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
