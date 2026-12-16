@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel Blade Components UI: Tailwind CSS 4 component kit</title>
+    <meta name="description" content="Tailwind CSS 4 Blade components for Laravel: button, input, select, textarea, checkbox, alert, badge, card, modal on native dialog, dropdown, table, pagination, tabs and avatar. No Alpine, dark mode, publishable views.">
+    <meta name="author" content="Muhammad Asim Saleem">
+    <link rel="canonical" href="https://asimcreative.github.io/laravel-blade-components-ui/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Laravel Blade Components UI: Tailwind CSS 4 component kit">
+    <meta property="og:description" content="Tailwind CSS 4 Blade components for Laravel: button, input, select, textarea, checkbox, alert, badge, card, modal on native dialog, dropdown, table, pagination, tabs and avatar. No Alpine, dark mode, publishable views.">
+    <meta property="og:url" content="https://asimcreative.github.io/laravel-blade-components-ui/">
+    <meta property="og:site_name" content="Laravel Blade Components UI">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Laravel Blade Components UI: Tailwind CSS 4 component kit">
+    <meta name="twitter:description" content="Tailwind CSS 4 Blade components for Laravel: button, input, select, textarea, checkbox, alert, badge, card, modal on native dialog, dropdown, table, pagination, tabs and avatar. No Alpine, dark mode, publishable views.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007a55'/%3E%3Cpath d='M9 10h4v12H9zM15 10h8v4h-8zM15 16h8v6h-8z' fill='%23fff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/preview.css">
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('ui-theme'); } catch (e) {}
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.classList.toggle('dark', dark);
+        })();
+    </script>
+</head>
+<body class="min-h-dvh bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+
+    <header class="sticky top-0 z-30 border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
+        <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
+            <a href="#top" class="flex items-center gap-2 font-semibold">
+                <span class="grid size-7 place-items-center rounded-lg bg-brand-700 font-mono text-xs text-white dark:bg-brand-500 dark:text-zinc-950" aria-hidden="true">ui</span>
+                <span>Blade Components UI</span>
+            </a>
+            <div class="flex items-center gap-1">
+                <a href="https://github.com/asimcreative/laravel-blade-components-ui" class="rounded-lg px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">GitHub</a>
+                <button type="button" id="theme-toggle" class="rounded-lg p-2 text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-brand-600 dark:text-zinc-300 dark:hover:bg-zinc-800" aria-label="Switch between light and dark theme" onclick="(function (b) { var d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('ui-theme', d ? 'dark' : 'light'); } catch (e) {} b.setAttribute('aria-pressed', d); })(this)">
+                    <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+                    <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="top" class="mx-auto max-w-6xl px-4">
+        <section class="py-12 sm:py-16">
+            <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">Laravel 12 and 13 &middot; Tailwind CSS 4 &middot; v1.0.0</p>
+            <h1 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">Tailwind CSS 4 Blade components for Laravel</h1>
+            <p class="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
+                Fourteen accessible <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-base dark:bg-zinc-800">&lt;x-ui::*&gt;</code> components with dark mode, validation errors and old input built in. The modal, dropdown and tabs use native HTML, so there is no Alpine.js or other JavaScript to load.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a  href="#install"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-12 gap-2.5 px-6 text-base">Get started</a>
+                <a  href="https://github.com/asimcreative/laravel-blade-components-ui"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-zinc-300 bg-white text-zinc-900 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 h-12 gap-2.5 px-6 text-base">View on GitHub</a>
+            </div>
+        </section>
+
+        <div class="lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10">
+            <nav aria-label="Components" class="hidden lg:block">
+                <ul class="sticky top-20 space-y-1 text-sm">
+                    <li><a href="#install" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Installation</a></li>
+                                            <li><a href="#button" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Button</a></li>
+                                            <li><a href="#input" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Input</a></li>
+                                            <li><a href="#select" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Select</a></li>
+                                            <li><a href="#textarea" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Textarea</a></li>
+                                            <li><a href="#checkbox" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Checkbox</a></li>
+                                            <li><a href="#alert" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Alert</a></li>
+                                            <li><a href="#badge" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Badge</a></li>
+                                            <li><a href="#avatar" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Avatar</a></li>
+                                            <li><a href="#card" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Card</a></li>
+                                            <li><a href="#modal" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Modal</a></li>
+                                            <li><a href="#dropdown" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Dropdown</a></li>
+                                            <li><a href="#tabs" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Tabs</a></li>
+                                            <li><a href="#table" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Table</a></li>
+                                            <li><a href="#pagination" class="block rounded-md px-3 py-1.5 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800">Pagination</a></li>
+                                    </ul>
+            </nav>
+
+            <main id="main" class="min-w-0 space-y-16 pb-16">
+                <section id="install" class="scroll-mt-20">
+                    <h2 class="text-2xl font-bold tracking-tight">Installation</h2>
+                    <p class="mt-2 text-zinc-600 dark:text-zinc-400">Install the package, then add one line to your Tailwind stylesheet so it scans the component views and picks up the brand colour.</p>
+                    <pre class="mt-4 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>composer require asimcreative/laravel-blade-components-ui</code></pre>
+                    <pre class="mt-3 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>/* resources/css/app.css */
+@import "tailwindcss";
+@import "../../vendor/asimcreative/laravel-blade-components-ui/resources/css/ui.css";</code></pre>
+                </section>
+
+                                    <section id="button" class="scroll-mt-20" aria-labelledby="button-heading">
+                        <h2 id="button-heading" class="text-2xl font-bold tracking-tight">Button</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Five variants and three sizes. Pass href to render a link with the same look.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Variants</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-10 gap-2 px-4 text-sm">Save changes</button>
+<button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 h-10 gap-2 px-4 text-sm">Secondary</button>
+<button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-zinc-300 bg-white text-zinc-900 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 h-10 gap-2 px-4 text-sm">Outline</button>
+<button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white h-10 gap-2 px-4 text-sm">Ghost</button>
+<button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-red-700 text-white shadow-sm hover:bg-red-800 dark:bg-red-500 dark:text-zinc-950 dark:hover:bg-red-400 h-10 gap-2 px-4 text-sm">Delete</button>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::button&gt;Save changes&lt;/x-ui::button&gt;
+&lt;x-ui::button variant=&quot;secondary&quot;&gt;Secondary&lt;/x-ui::button&gt;
+&lt;x-ui::button variant=&quot;outline&quot;&gt;Outline&lt;/x-ui::button&gt;
+&lt;x-ui::button variant=&quot;ghost&quot;&gt;Ghost&lt;/x-ui::button&gt;
+&lt;x-ui::button variant=&quot;danger&quot;&gt;Delete&lt;/x-ui::button&gt;</code></pre>
+                            </figure>
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Sizes, links and disabled</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-8 gap-1.5 px-3 text-xs">Small</button>
+<button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-12 gap-2.5 px-6 text-base">Large</button>
+<a  href="#modal"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 border border-zinc-300 bg-white text-zinc-900 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 h-10 gap-2 px-4 text-sm">Link button</a>
+<button type="button" disabled class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-10 gap-2 px-4 text-sm">Disabled</button>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::button size=&quot;sm&quot;&gt;Small&lt;/x-ui::button&gt;
+&lt;x-ui::button size=&quot;lg&quot;&gt;Large&lt;/x-ui::button&gt;
+&lt;x-ui::button href=&quot;#modal&quot; variant=&quot;outline&quot;&gt;Link button&lt;/x-ui::button&gt;
+&lt;x-ui::button disabled&gt;Disabled&lt;/x-ui::button&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="input" class="scroll-mt-20" aria-labelledby="input-heading">
+                        <h2 id="input-heading" class="text-2xl font-bold tracking-tight">Input</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Label, hint and validation error wired up with aria-describedby. Errors come from the $errors bag automatically, and old() input is restored.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">With label and hint</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid max-w-md gap-4">
+                                    <div class="grid gap-1.5">
+            <label for="ui-name" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Full name
+                            <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+                    </label>
+
+    <input
+        type="text"
+        id="ui-name"
+         name="name"                  aria-describedby="ui-name-hint"                 class="block h-10 w-full rounded-lg border bg-white px-3 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-zinc-50 disabled:text-zinc-500 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:disabled:bg-zinc-800 border-zinc-300 focus:outline-brand-600 dark:border-zinc-700 dark:focus:outline-brand-500" placeholder="Ayesha Khan" required="required"
+    >
+
+            <p id="ui-name-hint" class="text-xs text-zinc-600 dark:text-zinc-400">As written on your CNIC.</p>
+
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::input label=&quot;Full name&quot; name=&quot;name&quot; placeholder=&quot;Ayesha Khan&quot; hint=&quot;As written on your CNIC.&quot; required /&gt;</code></pre>
+                            </figure>
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">With a validation error</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid max-w-md gap-4">
+                                    <div class="grid gap-1.5">
+            <label for="ui-email" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Email
+                    </label>
+
+    <input
+        type="email"
+        id="ui-email"
+         name="email"          value="ayesha@example"          aria-describedby="ui-email-error"          aria-invalid="true"         class="block h-10 w-full rounded-lg border bg-white px-3 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-zinc-50 disabled:text-zinc-500 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:disabled:bg-zinc-800 border-red-500 focus:outline-red-600 dark:border-red-500"
+    >
+
+            <p id="ui-email-error" class="text-xs font-medium text-red-700 dark:text-red-400">The email field must be a valid email address.</p>
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::input label=&quot;Email&quot; name=&quot;email&quot; type=&quot;email&quot; value=&quot;ayesha@example&quot; /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="select" class="scroll-mt-20" aria-labelledby="select-heading">
+                        <h2 id="select-heading" class="text-2xl font-bold tracking-tight">Select</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Options from an array (with optional groups), a placeholder and the selected value.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">From an array</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid max-w-md gap-4">
+                                    <div class="grid gap-1.5">
+            <label for="ui-city" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            City
+                    </label>
+
+    <div class="relative">
+        <select
+            id="ui-city"
+             name="city"                                     class="block h-10 w-full appearance-none rounded-lg border bg-white py-0 ps-3 pe-9 text-sm text-zinc-900 shadow-sm focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-100 border-zinc-300 focus:outline-brand-600 dark:border-zinc-700 dark:focus:outline-brand-500"
+        >
+                            <option value="" >Choose a city</option>
+
+                                                <option value="khi" >Karachi</option>
+                                                                <option value="lhe" selected>Lahore</option>
+                                                                <option value="isb" >Islamabad</option>
+                                                                <option value="pew" >Peshawar</option>
+                                                                <option value="uet" >Quetta</option>
+
+        </select>
+
+        <svg class="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+        </svg>
+    </div>
+
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::select label=&quot;City&quot; name=&quot;city&quot; placeholder=&quot;Choose a city&quot; :options=&quot;$cities&quot; selected=&quot;lhe&quot; /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="textarea" class="scroll-mt-20" aria-labelledby="textarea-heading">
+                        <h2 id="textarea-heading" class="text-2xl font-bold tracking-tight">Textarea</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Same label, hint and error handling as the input.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Delivery address</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid max-w-md gap-4">
+                                    <div class="grid gap-1.5">
+            <label for="ui-address" class="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+            Delivery address
+                    </label>
+
+    <textarea
+        id="ui-address"
+        rows="3"
+         name="address"          aria-describedby="ui-address-hint"                 class="block w-full rounded-lg border bg-white px-3 py-2 text-sm text-zinc-900 shadow-sm placeholder:text-zinc-400 focus:outline-2 focus:-outline-offset-1 disabled:cursor-not-allowed disabled:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 border-zinc-300 focus:outline-brand-600 dark:border-zinc-700 dark:focus:outline-brand-500" placeholder="House, street, area, city"
+    ></textarea>
+
+            <p id="ui-address-hint" class="text-xs text-zinc-600 dark:text-zinc-400">Our rider calls before arriving.</p>
+
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::textarea label=&quot;Delivery address&quot; name=&quot;address&quot; rows=&quot;3&quot; placeholder=&quot;House, street, area, city&quot; hint=&quot;Our rider calls before arriving.&quot; /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="checkbox" class="scroll-mt-20" aria-labelledby="checkbox-heading">
+                        <h2 id="checkbox-heading" class="text-2xl font-bold tracking-tight">Checkbox</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">A native checkbox tinted with the brand colour, with a label and optional hint.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Checked and unchecked</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid max-w-md gap-4">
+                                    <div class="flex gap-3">
+    <div class="flex h-5 items-center">
+        <input
+            type="checkbox"
+            id="ui-cod"
+            value="1"
+             name="cod"             checked             aria-describedby="ui-cod-hint"                         class="size-4 rounded border-zinc-300 accent-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-600 dark:accent-brand-500"
+        >
+    </div>
+
+    <div class="text-sm">
+                    <label for="ui-cod" class="font-medium text-zinc-900 dark:text-zinc-100">Cash on delivery</label>
+
+                    <p id="ui-cod-hint" class="text-zinc-600 dark:text-zinc-400">Pay the rider when the parcel arrives.</p>
+
+            </div>
+</div>
+<div class="flex gap-3">
+    <div class="flex h-5 items-center">
+        <input
+            type="checkbox"
+            id="ui-updates"
+            value="1"
+             name="updates"                                                 class="size-4 rounded border-zinc-300 accent-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-600 dark:accent-brand-500"
+        >
+    </div>
+
+    <div class="text-sm">
+                    <label for="ui-updates" class="font-medium text-zinc-900 dark:text-zinc-100">Send me order updates on WhatsApp</label>
+
+            </div>
+</div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::checkbox label=&quot;Cash on delivery&quot; name=&quot;cod&quot; hint=&quot;Pay the rider when the parcel arrives.&quot; checked /&gt;
+&lt;x-ui::checkbox label=&quot;Send me order updates on WhatsApp&quot; name=&quot;updates&quot; /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="alert" class="scroll-mt-20" aria-labelledby="alert-heading">
+                        <h2 id="alert-heading" class="text-2xl font-bold tracking-tight">Alert</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Four variants. Warning and danger use role=&quot;alert&quot;, the others role=&quot;status&quot;. Dismissible alerts remove themselves.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Variants</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 grid gap-3">
+                                    <div role="status" class="flex gap-3 rounded-lg border p-4 text-sm border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
+    <svg class="mt-0.5 size-5 shrink-0 text-sky-600 dark:text-sky-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z" />
+    </svg>
+
+    <div class="min-w-0 flex-1">
+                    <p class="font-semibold">New version</p>
+                <div class="mt-1 opacity-90">Laravel 13 support is here.</div>
+    </div>
+
+    </div>
+<div role="status" class="flex gap-3 rounded-lg border p-4 text-sm border-green-200 bg-green-50 text-green-900 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-100">
+    <svg class="mt-0.5 size-5 shrink-0 text-green-600 dark:text-green-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z" />
+    </svg>
+
+    <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Order placed</p>
+                <div class="mt-1 opacity-90">We have sent a confirmation to your email.</div>
+    </div>
+
+    </div>
+<div role="alert" class="flex gap-3 rounded-lg border p-4 text-sm border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
+    <svg class="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M1 21h22L12 2 1 21Zm12-3h-2v-2h2v2Zm0-4h-2v-4h2v4Z" />
+    </svg>
+
+    <div class="min-w-0 flex-1">
+                <div class="opacity-90">Your card expires next month.</div>
+    </div>
+
+    </div>
+<div role="alert" class="flex gap-3 rounded-lg border p-4 text-sm border-red-200 bg-red-50 text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-100">
+    <svg class="mt-0.5 size-5 shrink-0 text-red-600 dark:text-red-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z" />
+    </svg>
+
+    <div class="min-w-0 flex-1">
+                    <p class="font-semibold">Payment failed</p>
+                <div class="mt-1 opacity-90">Please try another card or choose cash on delivery.</div>
+    </div>
+
+            <button type="button" class="-m-1 shrink-0 self-start rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current" aria-label="Dismiss" onclick="this.closest('[role]').remove()">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::alert title=&quot;New version&quot;&gt;Laravel 13 support is here.&lt;/x-ui::alert&gt;
+&lt;x-ui::alert variant=&quot;success&quot; title=&quot;Order placed&quot;&gt;We have sent a confirmation to your email.&lt;/x-ui::alert&gt;
+&lt;x-ui::alert variant=&quot;warning&quot;&gt;Your card expires next month.&lt;/x-ui::alert&gt;
+&lt;x-ui::alert variant=&quot;danger&quot; title=&quot;Payment failed&quot; dismissible&gt;Please try another card or choose cash on delivery.&lt;/x-ui::alert&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="badge" class="scroll-mt-20" aria-labelledby="badge-heading">
+                        <h2 id="badge-heading" class="text-2xl font-bold tracking-tight">Badge</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Small status labels in six colours, with an optional dot.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Colours</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-zinc-100 text-zinc-700 ring-zinc-500/20 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-400/20">
+        Draft
+</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-brand-50 text-brand-800 ring-brand-600/20 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-400/30">
+        New
+</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-green-50 text-green-800 ring-green-600/20 dark:bg-green-500/10 dark:text-green-300 dark:ring-green-400/30">
+            <svg class="size-1.5 fill-current" viewBox="0 0 6 6" aria-hidden="true"><circle cx="3" cy="3" r="3" /></svg>
+        Paid
+</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/30">
+        Pending
+</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-red-50 text-red-800 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/30">
+        Failed
+</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-sky-50 text-sky-800 ring-sky-600/20 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-400/30">
+        Shipped
+</span>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::badge&gt;Draft&lt;/x-ui::badge&gt;
+&lt;x-ui::badge color=&quot;brand&quot;&gt;New&lt;/x-ui::badge&gt;
+&lt;x-ui::badge color=&quot;green&quot; dot&gt;Paid&lt;/x-ui::badge&gt;
+&lt;x-ui::badge color=&quot;yellow&quot;&gt;Pending&lt;/x-ui::badge&gt;
+&lt;x-ui::badge color=&quot;red&quot;&gt;Failed&lt;/x-ui::badge&gt;
+&lt;x-ui::badge color=&quot;blue&quot;&gt;Shipped&lt;/x-ui::badge&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="avatar" class="scroll-mt-20" aria-labelledby="avatar-heading">
+                        <h2 id="avatar-heading" class="text-2xl font-bold tracking-tight">Avatar</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">An image, initials from the name (Urdu names too), or a placeholder icon. Five sizes, round or square.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Initials, sizes and shapes</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-zinc-200 font-semibold text-zinc-700 select-none dark:bg-zinc-700 dark:text-zinc-100 rounded-full size-6 text-[0.625rem]">
+            <span role="img" aria-label="Asim Saleem">AS</span>
+    </span>
+<span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-zinc-200 font-semibold text-zinc-700 select-none dark:bg-zinc-700 dark:text-zinc-100 rounded-full size-8 text-xs">
+            <span role="img" aria-label="Ayesha Khan">AK</span>
+    </span>
+<span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-zinc-200 font-semibold text-zinc-700 select-none dark:bg-zinc-700 dark:text-zinc-100 rounded-full size-10 text-sm">
+            <span role="img" aria-label="Bilal Ahmed">BA</span>
+    </span>
+<span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-zinc-200 font-semibold text-zinc-700 select-none dark:bg-zinc-700 dark:text-zinc-100 rounded-full size-12 text-base">
+            <span role="img" aria-label="عاصم سلیم">عس</span>
+    </span>
+<span class="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-zinc-200 font-semibold text-zinc-700 select-none dark:bg-zinc-700 dark:text-zinc-100 rounded-lg size-16 text-lg">
+            <svg class="size-3/5 text-zinc-400 dark:text-zinc-400" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="User">
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
+    </span>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::avatar name=&quot;Asim Saleem&quot; size=&quot;xs&quot; /&gt;
+&lt;x-ui::avatar name=&quot;Ayesha Khan&quot; size=&quot;sm&quot; /&gt;
+&lt;x-ui::avatar name=&quot;Bilal Ahmed&quot; /&gt;
+&lt;x-ui::avatar name=&quot;عاصم سلیم&quot; size=&quot;lg&quot; /&gt;
+&lt;x-ui::avatar size=&quot;xl&quot; square /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="card" class="scroll-mt-20" aria-labelledby="card-heading">
+                        <h2 id="card-heading" class="text-2xl font-bold tracking-tight">Card</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">A bordered surface with an optional title, description, custom header and footer slot.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Title, body and footer</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950">
+                                    <div class="overflow-hidden rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 max-w-sm">
+            <div class="flex items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+                            <div>
+                    <h3 class="text-base font-semibold">This month</h3>
+                                            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">1 to 30 November</p>
+                                    </div>
+                    </div>
+
+    <div class="p-5">
+        <p class="text-3xl font-semibold">Rs 248,500</p>
+    <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">From 312 orders</p>
+    </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-3 border-t border-zinc-200 bg-zinc-50 px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white h-8 gap-1.5 px-3 text-xs">Export</button>
+        <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-brand-700 text-white shadow-sm hover:bg-brand-800 dark:bg-brand-500 dark:text-zinc-950 dark:hover:bg-brand-400 h-8 gap-1.5 px-3 text-xs">View report</button>
+        </div>
+    </div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::card title=&quot;This month&quot; description=&quot;1 to 30 November&quot; class=&quot;max-w-sm&quot;&gt;
+    &lt;p class=&quot;text-3xl font-semibold&quot;&gt;Rs 248,500&lt;/p&gt;
+    &lt;p class=&quot;mt-1 text-sm text-zinc-600 dark:text-zinc-400&quot;&gt;From 312 orders&lt;/p&gt;
+
+    &lt;x-slot:footer&gt;
+        &lt;x-ui::button variant=&quot;ghost&quot; size=&quot;sm&quot;&gt;Export&lt;/x-ui::button&gt;
+        &lt;x-ui::button size=&quot;sm&quot;&gt;View report&lt;/x-ui::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-ui::card&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="modal" class="scroll-mt-20" aria-labelledby="modal-heading">
+                        <h2 id="modal-heading" class="text-2xl font-bold tracking-tight">Modal</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Built on the native &lt;dialog&gt; element: focus is trapped, Escape and a click on the backdrop close it, and no JavaScript library is needed.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Confirm dialog</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-red-700 text-white shadow-sm hover:bg-red-800 dark:bg-red-500 dark:text-zinc-950 dark:hover:bg-red-400 h-10 gap-2 px-4 text-sm" aria-haspopup="dialog" aria-controls="delete-order" onclick="document.getElementById(&#039;delete-order&#039;)?.showModal()">Delete order</button>
+
+<dialog
+    id="delete-order"
+     aria-labelledby="delete-order-title"     closedby="any"
+    onclick="if (event.target === this) this.close()"
+    class="m-auto w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/60 backdrop:backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 max-w-lg"
+>
+    <div class="flex max-h-[calc(100dvh-2rem)] flex-col">
+                    <div class="flex items-start justify-between gap-4 px-5 pt-5">
+                                    <h2 id="delete-order-title" class="text-lg font-semibold">Delete order #1042?</h2>
+
+                                    <form method="dialog" class="ms-auto">
+                        <button type="submit" class="-m-1.5 rounded-md p-1.5 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-brand-600 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Close">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                        </button>
+                    </form>
+                            </div>
+
+        <div class="overflow-y-auto px-5 py-4 text-sm text-zinc-700 dark:text-zinc-300">
+            The order and its invoice will be removed. This cannot be undone.
+        </div>
+
+                    <div class="flex flex-wrap items-center justify-end gap-3 border-t border-zinc-200 px-5 py-4 dark:border-zinc-800">
+                <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700 h-10 gap-2 px-4 text-sm" onclick="this.closest(&#039;dialog&#039;)?.close()">Cancel</button>
+        <button type="button"  class="inline-flex items-center justify-center rounded-lg font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 bg-red-700 text-white shadow-sm hover:bg-red-800 dark:bg-red-500 dark:text-zinc-950 dark:hover:bg-red-400 h-10 gap-2 px-4 text-sm" onclick="this.closest('dialog').close()">Delete</button>
+            </div>
+            </div>
+</dialog>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::modal.trigger target=&quot;delete-order&quot; variant=&quot;danger&quot;&gt;Delete order&lt;/x-ui::modal.trigger&gt;
+
+&lt;x-ui::modal id=&quot;delete-order&quot; title=&quot;Delete order #1042?&quot;&gt;
+    The order and its invoice will be removed. This cannot be undone.
+
+    &lt;x-slot:footer&gt;
+        &lt;x-ui::modal.close&gt;Cancel&lt;/x-ui::modal.close&gt;
+        &lt;x-ui::button variant=&quot;danger&quot; onclick=&quot;this.closest(&#039;dialog&#039;).close()&quot;&gt;Delete&lt;/x-ui::button&gt;
+    &lt;/x-slot:footer&gt;
+&lt;/x-ui::modal&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="dropdown" class="scroll-mt-20" aria-labelledby="dropdown-heading">
+                        <h2 id="dropdown-heading" class="text-2xl font-bold tracking-tight">Dropdown</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">A &lt;details&gt; menu: opens with click, Enter or Space, and closes with Escape or when focus leaves it.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Menu with a divider</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
+                                    <details
+    onkeydown="if (event.key === 'Escape' && this.open) { this.open = false; this.querySelector('summary').focus(); }"
+    onfocusout="if (this.open && ! this.contains(event.relatedTarget)) this.open = false"
+    class="group relative inline-block text-start"
+>
+    <summary class="cursor-pointer list-none rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
+                    <span class="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-900 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">
+                Order actions
+                <svg class="size-4 text-zinc-500 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+            </span>
+            </summary>
+
+    <div class="absolute z-20 mt-2 max-w-[calc(100vw-2rem)] rounded-lg border border-zinc-200 bg-white p-1 shadow-lg dark:border-zinc-700 dark:bg-zinc-900 w-56 start-0">
+        <a href="#dropdown" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white">View invoice</a>
+    <a href="#dropdown" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white">Print label</a>
+    <hr class="my-1 border-zinc-200 dark:border-zinc-700">
+    <button type="button" class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start text-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10">Cancel order</button>
+    </div>
+</details>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::dropdown label=&quot;Order actions&quot;&gt;
+    &lt;x-ui::dropdown.item href=&quot;#dropdown&quot;&gt;View invoice&lt;/x-ui::dropdown.item&gt;
+    &lt;x-ui::dropdown.item href=&quot;#dropdown&quot;&gt;Print label&lt;/x-ui::dropdown.item&gt;
+    &lt;x-ui::dropdown.divider /&gt;
+    &lt;x-ui::dropdown.item danger&gt;Cancel order&lt;/x-ui::dropdown.item&gt;
+&lt;/x-ui::dropdown&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="tabs" class="scroll-mt-20" aria-labelledby="tabs-heading">
+                        <h2 id="tabs-heading" class="text-2xl font-bold tracking-tight">Tabs</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">CSS-only tabs on radio buttons: click or use the arrow keys. Works without JavaScript.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Settings tabs</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950">
+                                    <div role="radiogroup"  aria-label="Account settings"  class="relative flex flex-wrap">
+    <div class="contents">
+    <input type="radio" name="settings" id="settings-profile" value="settings-profile" class="peer sr-only" aria-controls="settings-profile-panel" checked>
+    <label for="settings-profile" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Profile</label>
+    <div id="settings-profile-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
+        Name, photo and the city we deliver to.
+    </div>
+</div>
+    <div class="contents">
+    <input type="radio" name="settings" id="settings-payments" value="settings-payments" class="peer sr-only" aria-controls="settings-payments-panel" >
+    <label for="settings-payments" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Payments</label>
+    <div id="settings-payments-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
+        JazzCash, Easypaisa, cards and cash on delivery.
+    </div>
+</div>
+    <div class="contents">
+    <input type="radio" name="settings" id="settings-notifications" value="settings-notifications" class="peer sr-only" aria-controls="settings-notifications-panel" >
+    <label for="settings-notifications" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Notifications</label>
+    <div id="settings-notifications-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
+        Email, SMS and WhatsApp updates.
+    </div>
+</div>
+    <span class="order-0 flex-1 border-b-2 border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
+</div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::tabs name=&quot;settings&quot; label=&quot;Account settings&quot;&gt;
+    &lt;x-ui::tabs.tab label=&quot;Profile&quot; checked&gt;
+        Name, photo and the city we deliver to.
+    &lt;/x-ui::tabs.tab&gt;
+    &lt;x-ui::tabs.tab label=&quot;Payments&quot;&gt;
+        JazzCash, Easypaisa, cards and cash on delivery.
+    &lt;/x-ui::tabs.tab&gt;
+    &lt;x-ui::tabs.tab label=&quot;Notifications&quot;&gt;
+        Email, SMS and WhatsApp updates.
+    &lt;/x-ui::tabs.tab&gt;
+&lt;/x-ui::tabs&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="table" class="scroll-mt-20" aria-labelledby="table-heading">
+                        <h2 id="table-heading" class="text-2xl font-bold tracking-tight">Table</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Write plain &lt;tr&gt; and &lt;td&gt; rows; the table styles them. Scrolls sideways on small screens.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Striped orders table</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950">
+                                    <div class="w-full overflow-x-auto rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+    <table class="w-full min-w-max border-collapse text-start text-sm text-zinc-700 dark:text-zinc-300 [&amp;_th]:px-4 [&amp;_th]:py-3 [&amp;_th]:text-start [&amp;_th]:font-semibold [&amp;_th]:text-zinc-900 dark:[&amp;_th]:text-zinc-100 [&amp;_td]:px-4 [&amp;_td]:py-3 [&amp;_td]:align-middle [&amp;_tbody_tr]:border-t [&amp;_tbody_tr]:border-zinc-200 dark:[&amp;_tbody_tr]:border-zinc-800 [&amp;_tbody_tr:nth-child(even)]:bg-zinc-50 dark:[&amp;_tbody_tr:nth-child(even)]:bg-zinc-800/40 [&amp;_tbody_tr:hover]:bg-zinc-100/70 dark:[&amp;_tbody_tr:hover]:bg-zinc-800/70">
+
+                    <thead class="bg-zinc-50 text-xs tracking-wide uppercase dark:bg-zinc-800/60">
+                <tr><th>Order</th><th>Customer</th><th>City</th><th>Status</th><th class="text-end">Total</th></tr>
+            </thead>
+
+        <tbody>
+            <tr>
+            <td class="font-medium">#1042</td>
+            <td>Ayesha Khan</td>
+            <td>Karachi</td>
+            <td><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-green-50 text-green-800 ring-green-600/20 dark:bg-green-500/10 dark:text-green-300 dark:ring-green-400/30">
+        Paid
+</span>
+</td>
+            <td class="text-end tabular-nums">Rs 4,250</td>
+        </tr>
+            <tr>
+            <td class="font-medium">#1041</td>
+            <td>Bilal Ahmed</td>
+            <td>Lahore</td>
+            <td><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-400/30">
+        Cash on delivery
+</span>
+</td>
+            <td class="text-end tabular-nums">Rs 2,999</td>
+        </tr>
+            <tr>
+            <td class="font-medium">#1040</td>
+            <td>Sara Iqbal</td>
+            <td>Islamabad</td>
+            <td><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-red-50 text-red-800 ring-red-600/20 dark:bg-red-500/10 dark:text-red-300 dark:ring-red-400/30">
+        Refunded
+</span>
+</td>
+            <td class="text-end tabular-nums">Rs 1,150</td>
+        </tr>
+            <tr>
+            <td class="font-medium">#1039</td>
+            <td>Usman Ali</td>
+            <td>Peshawar</td>
+            <td><span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset bg-green-50 text-green-800 ring-green-600/20 dark:bg-green-500/10 dark:text-green-300 dark:ring-green-400/30">
+        Paid
+</span>
+</td>
+            <td class="text-end tabular-nums">Rs 8,400</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::table striped&gt;
+    &lt;x-slot:head&gt;
+        &lt;th&gt;Order&lt;/th&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th&gt;City&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th class=&quot;text-end&quot;&gt;Total&lt;/th&gt;
+    &lt;/x-slot:head&gt;
+
+    @foreach ($orders as [$id, $name, $city, $status, $color, $total])
+        &lt;tr&gt;
+            &lt;td class=&quot;font-medium&quot;&gt;{{ $id }}&lt;/td&gt;
+            &lt;td&gt;{{ $name }}&lt;/td&gt;
+            &lt;td&gt;{{ $city }}&lt;/td&gt;
+            &lt;td&gt;&lt;x-ui::badge :color=&quot;$color&quot;&gt;{{ $status }}&lt;/x-ui::badge&gt;&lt;/td&gt;
+            &lt;td class=&quot;text-end tabular-nums&quot;&gt;{{ $total }}&lt;/td&gt;
+        &lt;/tr&gt;
+    @endforeach
+&lt;/x-ui::table&gt;</code></pre>
+                            </figure>
+                                            </section>
+                                    <section id="pagination" class="scroll-mt-20" aria-labelledby="pagination-heading">
+                        <h2 id="pagination-heading" class="text-2xl font-bold tracking-tight">Pagination</h2>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">Pass any paginator, or use $posts-&gt;links(&#039;ui::pagination&#039;). Page numbers collapse to &quot;Page x / y&quot; on phones.</p>
+
+                                                    <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
+                                <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Length-aware paginator</figcaption>
+                                <div class="bg-white p-5 dark:bg-zinc-950">
+                                    <nav role="navigation" aria-label="Pagination Navigation" class="flex flex-wrap items-center justify-between gap-3">
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                <span class="sm:hidden">Page 3 / 24</span>
+                <span class="hidden sm:inline">
+                    Showing
+                    <span class="font-medium text-zinc-900 dark:text-zinc-100">21</span>
+                    to
+                    <span class="font-medium text-zinc-900 dark:text-zinc-100">30</span>
+                    of
+                    <span class="font-medium text-zinc-900 dark:text-zinc-100">240</span>
+                    results
+                </span>
+            </p>
+
+        <ul class="flex items-center gap-1">
+            <li>
+                                    <a href="?page=2#pagination" rel="prev" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white">
+                        <span aria-hidden="true">&lsaquo;</span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                            </li>
+
+                                                <li class="hidden sm:block">
+                                                    <a href="?page=1#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 1">1</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=2#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 2">2</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <span class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 bg-brand-700 text-white dark:bg-brand-500 dark:text-zinc-950" aria-current="page">3</span>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=4#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 4">4</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=5#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 5">5</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=6#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 6">6</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=7#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 7">7</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=8#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 8">8</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=9#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 9">9</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=10#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 10">10</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <span class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 cursor-not-allowed text-zinc-400 dark:text-zinc-600">&hellip;</span>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=23#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 23">23</a>
+                                            </li>
+                                    <li class="hidden sm:block">
+                                                    <a href="?page=24#pagination" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white" aria-label="Go to page 24">24</a>
+                                            </li>
+
+            <li>
+                                    <a href="?page=4#pagination" rel="next" class="inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white">
+                        <span class="sr-only">Next</span>
+                        <span aria-hidden="true">&rsaquo;</span>
+                    </a>
+                            </li>
+        </ul>
+    </nav>
+
+                                </div>
+                                <pre class="overflow-x-auto border-t border-zinc-200 bg-zinc-950 p-4 text-xs leading-relaxed text-zinc-100 dark:border-zinc-800"><code>&lt;x-ui::pagination :paginator=&quot;$paginator&quot; /&gt;</code></pre>
+                            </figure>
+                                            </section>
+                            </main>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-200 dark:border-zinc-800">
+        <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-zinc-600 sm:flex-row sm:items-center sm:justify-between dark:text-zinc-400">
+            <p>Built by <a href="https://www.asimsaleem.dev" class="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-current dark:text-zinc-100 dark:decoration-zinc-600">Asim Saleem</a>. Released under the MIT License.</p>
+            <p><a href="https://github.com/asimcreative/laravel-blade-components-ui" class="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-current dark:text-zinc-100 dark:decoration-zinc-600">Source on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('theme-toggle').setAttribute('aria-pressed', document.documentElement.classList.contains('dark'));
+    </script>
+</body>
+</html>
