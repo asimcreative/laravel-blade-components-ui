@@ -7,8 +7,12 @@
 
 {{-- A native <details> element: opens with click, Enter or Space; Escape and focus leaving close it. --}}
 <details
+    @if (config('blade-ui.csp'))
+    data-ui-dropdown
+    @else
     onkeydown="if (event.key === 'Escape' && this.open) { this.open = false; this.querySelector('summary').focus(); }"
     onfocusout="if (this.open && ! this.contains(event.relatedTarget)) this.open = false"
+    @endif
     {{ $attributes->class('group relative inline-block text-start') }}
 >
     <summary class="cursor-pointer list-none rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">

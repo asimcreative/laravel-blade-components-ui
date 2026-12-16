@@ -79,8 +79,9 @@
             <main id="main" class="min-w-0 space-y-16 pb-16">
                 <section id="install" class="scroll-mt-20">
                     <h2 class="text-2xl font-bold tracking-tight">Installation</h2>
-                    <p class="mt-2 text-zinc-600 dark:text-zinc-400">Install the package, then add one line to your Tailwind stylesheet so it scans the component views and picks up the brand colour.</p>
-                    <pre class="mt-4 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>composer require asimcreative/laravel-blade-components-ui</code></pre>
+                    <p class="mt-2 text-zinc-600 dark:text-zinc-400">Install the package, then add one line to your Tailwind stylesheet so it scans the component views and picks up the brand colour. It is not on Packagist yet, so Composer installs it straight from GitHub.</p>
+                    <pre class="mt-4 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>composer config repositories.laravel-blade-components-ui vcs https://github.com/asimcreative/laravel-blade-components-ui
+composer require asimcreative/laravel-blade-components-ui:^1.0</code></pre>
                     <pre class="mt-3 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>/* resources/css/app.css */
 @@import "tailwindcss";
 @@import "../../vendor/asimcreative/laravel-blade-components-ui/resources/css/ui.css";</code></pre>

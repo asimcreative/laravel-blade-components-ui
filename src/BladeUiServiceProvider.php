@@ -8,6 +8,11 @@ use Illuminate\Support\ServiceProvider;
 
 class BladeUiServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/blade-ui.php', 'blade-ui');
+    }
+
     public function boot(): void
     {
         // Anonymous components in resources/views/components become <x-ui::name>.
@@ -18,6 +23,10 @@ class BladeUiServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../resources/views' => $this->app->resourcePath('views/vendor/ui'),
             ], 'ui-views');
+
+            $this->publishes([
+                __DIR__.'/../config/blade-ui.php' => $this->app->configPath('blade-ui.php'),
+            ], 'ui-config');
         }
     }
 }

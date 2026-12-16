@@ -35,7 +35,7 @@
     </div>
 
     @if ($dismissible)
-        <button type="button" class="-m-1 shrink-0 self-start rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current" aria-label="{{ __('Dismiss') }}" onclick="this.closest('[role]').remove()">
+        <button type="button" class="-m-1 shrink-0 self-start rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current" aria-label="{{ __('Dismiss') }}" @if (config('blade-ui.csp')) data-ui-dismiss @else onclick="this.closest('[role]').remove()" @endif>
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
     @endif
