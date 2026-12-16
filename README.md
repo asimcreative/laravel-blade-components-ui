@@ -1,10 +1,10 @@
 # Laravel Blade Components UI
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg?style=flat-square)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Tests](https://img.shields.io/badge/tests-74%20passing-00a67d?style=flat-square)](tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+
+Run the tests with `composer test`.
 
 **Tailwind CSS 4 Blade components for Laravel.** Fourteen accessible `<x-ui::*>` components (button, input, select, textarea, checkbox, alert, badge, card, modal, dropdown, table, pagination, tabs and avatar) with dark mode, validation errors and old input built in. The modal, dropdown and tabs use native HTML (`<dialog>`, `<details>`, radio buttons), so there is no Alpine.js or other JavaScript library to install.
 
@@ -52,8 +52,11 @@
 ## Installation
 
 ```bash
-composer require asimcreative/laravel-blade-components-ui
+composer config repositories.laravel-blade-components-ui vcs https://github.com/asimcreative/laravel-blade-components-ui
+composer require asimcreative/laravel-blade-components-ui:^1.0
 ```
+
+Not on Packagist yet, so Composer installs it straight from GitHub.
 
 The service provider is auto-discovered. Then add the package stylesheet to your Tailwind CSS 4 entry file, after Tailwind itself:
 
@@ -186,6 +189,8 @@ Built on the native `<dialog>` element, opened with `showModal()`. The browser h
 
 Open a modal from your own JavaScript with `document.getElementById('edit-address').showModal()`.
 
+The trigger, the close button and the backdrop click use small inline `onclick` handlers. If your site sends a strict Content Security Policy (no `'unsafe-inline'` in `script-src`), the browser blocks them; see [Content Security Policy](#content-security-policy).
+
 ### Dropdown
 
 ```blade
@@ -215,6 +220,8 @@ A native `<details>` element: it opens with a click, Enter or Space, and closes 
 ```
 
 CSS-only: each tab is a radio button, so arrow keys move between tabs and it works with JavaScript turned off. Give each tab group on a page its own `name`, and mark one tab `checked`. Each tab gets the id `{name}-{label}` unless you pass `id`.
+
+Screen readers announce the tabs as a radio group, not as WAI-ARIA tabs (`role="tablist"`). The ARIA tabs pattern needs JavaScript for roving focus, which this component deliberately avoids.
 
 ### Table
 
@@ -293,6 +300,23 @@ php artisan vendor:publish --tag=ui-views
 
 Published views live inside your app, so Tailwind's automatic source detection already scans them.
 
+### Content Security Policy
+
+By default the modal, the dropdown and dismissible alerts use a few one-line inline event handlers (`onclick`, `onkeydown`, `onfocusout`). A Content Security Policy without `'unsafe-inline'` in `script-src` blocks them, and a nonce does not help: nonces apply to `<script>` elements, not to event handler attributes.
+
+For a strict CSP, turn on CSP-safe mode. The components then render `data-ui-*` attributes instead of inline handlers, and a small script that ships with the package adds the same behaviour:
+
+```dotenv
+BLADE_UI_CSP=true
+```
+
+```js
+// resources/js/app.js
+import '../../vendor/asimcreative/laravel-blade-components-ui/resources/js/blade-ui.js';
+```
+
+Publish the config with `php artisan vendor:publish --tag=ui-config` if you prefer to set `csp` in `config/blade-ui.php`. Tabs, forms and everything else need no JavaScript in either mode.
+
 ### Dark mode
 
 Components use Tailwind's `dark:` variant, so they follow whatever dark mode setup your app has: the system preference by default, or a class if you set one up:
@@ -313,7 +337,7 @@ Components use Tailwind's `dark:` variant, so they follow whatever dark mode set
 ## FAQ
 
 **Do I need Alpine.js or Livewire?**
-No. Nothing in the package needs JavaScript beyond a few one-line `onclick` handlers on the modal and alert buttons. It works fine alongside Alpine and Livewire if you use them.
+No. Nothing in the package needs JavaScript beyond a few one-line inline handlers on the modal, dropdown and alert (or the small bundled script in [CSP-safe mode](#content-security-policy)). It works fine alongside Alpine and Livewire if you use them.
 
 **Does it work with Tailwind CSS 3?**
 The classes are mostly compatible, but the setup (`@import`, `@source`, `@theme`) is Tailwind 4. For Tailwind 3, add the package views to `content` in `tailwind.config.js` and define a `brand` colour there.
@@ -346,7 +370,7 @@ composer install
 composer test
 ```
 
-74 tests render every component and check props, variants, slots, error and old-input handling, pagination, view publishing and overrides, and that the preview page is current, uses only local assets and has its SEO tags.
+The tests render every component and check props, variants, slots, error and old-input handling, pagination, view publishing and overrides, and that the preview page is current, uses only local assets and has its SEO tags.
 
 ## Related
 

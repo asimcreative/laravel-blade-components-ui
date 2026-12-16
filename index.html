@@ -84,8 +84,9 @@
             <main id="main" class="min-w-0 space-y-16 pb-16">
                 <section id="install" class="scroll-mt-20">
                     <h2 class="text-2xl font-bold tracking-tight">Installation</h2>
-                    <p class="mt-2 text-zinc-600 dark:text-zinc-400">Install the package, then add one line to your Tailwind stylesheet so it scans the component views and picks up the brand colour.</p>
-                    <pre class="mt-4 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>composer require asimcreative/laravel-blade-components-ui</code></pre>
+                    <p class="mt-2 text-zinc-600 dark:text-zinc-400">Install the package, then add one line to your Tailwind stylesheet so it scans the component views and picks up the brand colour. It is not on Packagist yet, so Composer installs it straight from GitHub.</p>
+                    <pre class="mt-4 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>composer config repositories.laravel-blade-components-ui vcs https://github.com/asimcreative/laravel-blade-components-ui
+composer require asimcreative/laravel-blade-components-ui:^1.0</code></pre>
                     <pre class="mt-3 overflow-x-auto rounded-xl bg-zinc-950 p-4 text-sm text-zinc-100 ring-1 ring-zinc-800"><code>/* resources/css/app.css */
 @import "tailwindcss";
 @import "../../vendor/asimcreative/laravel-blade-components-ui/resources/css/ui.css";</code></pre>
@@ -331,7 +332,7 @@
                 <div class="mt-1 opacity-90">Please try another card or choose cash on delivery.</div>
     </div>
 
-            <button type="button" class="-m-1 shrink-0 self-start rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current" aria-label="Dismiss" onclick="this.closest('[role]').remove()">
+            <button type="button" class="-m-1 shrink-0 self-start rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-current" aria-label="Dismiss"  onclick="this.closest('[role]').remove()" >
             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
     </div>
@@ -462,8 +463,7 @@
 <dialog
     id="delete-order"
      aria-labelledby="delete-order-title"     closedby="any"
-    onclick="if (event.target === this) this.close()"
-    class="m-auto w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/60 backdrop:backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 max-w-lg"
+     onclick="if (event.target === this) this.close()"     class="m-auto w-[calc(100%-2rem)] rounded-xl border border-zinc-200 bg-white p-0 text-zinc-900 shadow-2xl backdrop:bg-zinc-950/60 backdrop:backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 max-w-lg"
 >
     <div class="flex max-h-[calc(100dvh-2rem)] flex-col">
                     <div class="flex items-start justify-between gap-4 px-5 pt-5">
@@ -508,9 +508,9 @@
                                 <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Menu with a divider</figcaption>
                                 <div class="bg-white p-5 dark:bg-zinc-950 flex flex-wrap items-center gap-3">
                                     <details
-    onkeydown="if (event.key === 'Escape' && this.open) { this.open = false; this.querySelector('summary').focus(); }"
+        onkeydown="if (event.key === 'Escape' && this.open) { this.open = false; this.querySelector('summary').focus(); }"
     onfocusout="if (this.open && ! this.contains(event.relatedTarget)) this.open = false"
-    class="group relative inline-block text-start"
+        class="group relative inline-block text-start"
 >
     <summary class="cursor-pointer list-none rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 [&::-webkit-details-marker]:hidden">
                     <span class="inline-flex h-10 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-900 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800">

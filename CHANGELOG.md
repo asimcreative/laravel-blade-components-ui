@@ -4,6 +4,16 @@ All notable changes to `asimcreative/laravel-blade-components-ui` are documented
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Added
+
+- CSP-safe mode (`BLADE_UI_CSP=true` or `config/blade-ui.php`, publish tag `ui-config`): the modal, modal trigger and close button, dropdown and dismissible alert render `data-ui-*` attributes instead of inline event handlers, and `resources/js/blade-ui.js` adds the same behaviour from your own bundle. Off by default, so existing markup is unchanged.
+
+### Changed
+
+- README: install from GitHub through a Composer VCS repository (the package is not on Packagist yet), Packagist and static test-count badges removed, new Content Security Policy section, and a note that the CSS-only tabs are announced as a radio group rather than WAI-ARIA tabs.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
