@@ -1,10 +1,11 @@
 # Laravel Blade Components UI
 
+[![CI](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui)
+[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
 [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
-
-Run the tests with `composer test`.
 
 **Tailwind CSS 4 Blade components for Laravel.** Fourteen accessible `<x-ui::*>` components (button, input, select, textarea, checkbox, alert, badge, card, modal, dropdown, table, pagination, tabs and avatar) with dark mode, validation errors and old input built in. The modal, dropdown and tabs use native HTML (`<dialog>`, `<details>`, radio buttons), so there is no Alpine.js or other JavaScript library to install.
 
@@ -52,11 +53,8 @@ Run the tests with `composer test`.
 ## Installation
 
 ```bash
-composer config repositories.laravel-blade-components-ui vcs https://github.com/asimcreative/laravel-blade-components-ui
-composer require asimcreative/laravel-blade-components-ui:^1.0
+composer require asimcreative/laravel-blade-components-ui
 ```
-
-Not on Packagist yet, so Composer installs it straight from GitHub.
 
 The service provider is auto-discovered. Then add the package stylesheet to your Tailwind CSS 4 entry file, after Tailwind itself:
 
