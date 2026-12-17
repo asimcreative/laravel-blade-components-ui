@@ -168,7 +168,7 @@ BLADE],
 
     'tabs' => [
         'title' => 'Tabs',
-        'intro' => 'CSS-only tabs on radio buttons: click or use the arrow keys. Works without JavaScript.',
+        'intro' => 'WAI-ARIA tabs: click a tab, or focus one and use the arrow keys, Home and End.',
         'examples' => [
             ['label' => 'Settings tabs', 'code' => <<<'BLADE'
 <x-ui::tabs name="settings" label="Account settings">

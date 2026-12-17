@@ -36,7 +36,7 @@
         "runtimePlatform": "Laravel 12, Laravel 13, PHP 8.2+",
         "license": "https://opensource.org/licenses/MIT",
         "isAccessibleForFree": true,
-        "version": "1.0.1",
+        "version": "1.0.2",
         "image": "https://raw.githubusercontent.com/asimcreative/laravel-blade-components-ui/main/docs/screenshot.png",
         "author": {
             "@type": "Person",
@@ -73,7 +73,7 @@
                 "name": "Do I need Alpine.js or Livewire?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No. The modal, dropdown and tabs use native HTML (dialog, details and radio buttons), so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through."
+                    "text": "No. The modal and dropdown use native HTML (dialog and details) and the tabs use a few lines of inline JavaScript, so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through."
                 }
             },
             {
@@ -130,7 +130,7 @@
     <div id="top" class="px-[clamp(16px,3vw,48px)]">
         <section class="grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12">
             <div>
-            <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">Laravel 12 and 13 &middot; Tailwind CSS 4 &middot; v1.0.1</p>
+            <p class="text-sm font-semibold text-brand-700 dark:text-brand-400">Laravel 12 and 13 &middot; Tailwind CSS 4 &middot; v1.0.2</p>
             <h1 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">Tailwind CSS 4 Blade components for Laravel</h1>
             <p class="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
                 Fourteen accessible <code class="rounded bg-zinc-100 px-1.5 py-0.5 text-base dark:bg-zinc-800">&lt;x-ui::*&gt;</code> components with dark mode, validation errors and old input built in. The modal, dropdown and tabs use native HTML, so there is no Alpine.js or other JavaScript to load.
@@ -633,34 +633,32 @@
                                             </section>
                                     <section id="tabs" class="scroll-mt-20" aria-labelledby="tabs-heading">
                         <h2 id="tabs-heading" class="text-2xl font-bold tracking-tight">Tabs</h2>
-                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">CSS-only tabs on radio buttons: click or use the arrow keys. Works without JavaScript.</p>
+                        <p class="mt-2 text-zinc-600 dark:text-zinc-400">WAI-ARIA tabs: click a tab, or focus one and use the arrow keys, Home and End.</p>
 
                                                     <figure class="mt-6 overflow-hidden rounded-xl border border-zinc-200 2xl:grid 2xl:grid-cols-2 dark:border-zinc-800">
                                 <figcaption class="border-b border-zinc-200 bg-zinc-50 px-4 2xl:col-span-2 py-2 text-xs font-medium tracking-wide text-zinc-600 uppercase dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">Settings tabs</figcaption>
                                 <div class="min-w-0 bg-white p-5 dark:bg-zinc-950">
-                                    <div role="radiogroup"  aria-label="Account settings"  class="relative flex flex-wrap">
-    <div class="contents">
-    <input type="radio" name="settings" id="settings-profile" value="settings-profile" class="peer sr-only" aria-controls="settings-profile-panel" checked>
-    <label for="settings-profile" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Profile</label>
-    <div id="settings-profile-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
-        Name, photo and the city we deliver to.
+                                    <div >
+    <div
+        role="tablist"
+         aria-label="Account settings"                 onclick="const tab = event.target.closest('[role=tab]'); if (tab) for (const t of this.querySelectorAll('[role=tab]')) { t.setAttribute('aria-selected', t === tab); t.tabIndex = t === tab ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = t !== tab; }"
+        onkeydown="const tabs = [...this.querySelectorAll('[role=tab]')], i = tabs.indexOf(event.target), rtl = getComputedStyle(this).direction === 'rtl', n = { ArrowLeft: rtl ? i + 1 : i - 1, ArrowRight: rtl ? i - 1 : i + 1, Home: 0, End: tabs.length - 1 }[event.key]; if (i > -1 && n !== undefined && !(event.altKey || event.ctrlKey || event.metaKey)) { event.preventDefault(); const tab = tabs[(n + tabs.length) % tabs.length]; tab.focus(); tab.click(); }"
+                class="flex flex-wrap"
+    >
+        <button type="button" role="tab" id="settings-profile" aria-selected="true" aria-controls="settings-profile-panel" tabindex="0" class="cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 focus-visible:rounded-t-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 aria-selected:border-brand-600 aria-selected:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:aria-selected:border-brand-400 dark:aria-selected:text-brand-300">Profile</button>
+        <button type="button" role="tab" id="settings-payments" aria-selected="false" aria-controls="settings-payments-panel" tabindex="-1" class="cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 focus-visible:rounded-t-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 aria-selected:border-brand-600 aria-selected:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:aria-selected:border-brand-400 dark:aria-selected:text-brand-300">Payments</button>
+        <button type="button" role="tab" id="settings-notifications" aria-selected="false" aria-controls="settings-notifications-panel" tabindex="-1" class="cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 focus-visible:rounded-t-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-600 aria-selected:border-brand-600 aria-selected:text-brand-700 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:aria-selected:border-brand-400 dark:aria-selected:text-brand-300">Notifications</button>
+        <span class="flex-1 border-b-2 border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
     </div>
+    <div id="settings-profile-panel" role="tabpanel" aria-labelledby="settings-profile" tabindex="0" class="rounded-md pt-4 text-sm text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-zinc-300">
+    Name, photo and the city we deliver to.
 </div>
-    <div class="contents">
-    <input type="radio" name="settings" id="settings-payments" value="settings-payments" class="peer sr-only" aria-controls="settings-payments-panel" >
-    <label for="settings-payments" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Payments</label>
-    <div id="settings-payments-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
-        JazzCash, Easypaisa, cards and cash on delivery.
-    </div>
+    <div id="settings-payments-panel" role="tabpanel" aria-labelledby="settings-payments" tabindex="0" hidden class="rounded-md pt-4 text-sm text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-zinc-300">
+    JazzCash, Easypaisa, cards and cash on delivery.
 </div>
-    <div class="contents">
-    <input type="radio" name="settings" id="settings-notifications" value="settings-notifications" class="peer sr-only" aria-controls="settings-notifications-panel" >
-    <label for="settings-notifications" class="order-0 cursor-pointer border-b-2 border-zinc-200 px-4 py-2.5 text-sm font-medium whitespace-nowrap text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 peer-checked:border-brand-600 peer-checked:text-brand-700 peer-focus-visible:rounded-t-md peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-brand-600 dark:border-zinc-800 dark:text-zinc-400 dark:hover:text-white dark:peer-checked:border-brand-400 dark:peer-checked:text-brand-300">Notifications</label>
-    <div id="settings-notifications-panel" class="order-1 hidden basis-full pt-4 text-sm text-zinc-700 peer-checked:block dark:text-zinc-300">
-        Email, SMS and WhatsApp updates.
-    </div>
+    <div id="settings-notifications-panel" role="tabpanel" aria-labelledby="settings-notifications" tabindex="0" hidden class="rounded-md pt-4 text-sm text-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 dark:text-zinc-300">
+    Email, SMS and WhatsApp updates.
 </div>
-    <span class="order-0 flex-1 border-b-2 border-zinc-200 dark:border-zinc-800" aria-hidden="true"></span>
 </div>
 
                                 </div>
@@ -855,7 +853,7 @@
                             </div>
                                                     <div class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
                                 <dt class="font-semibold">Do I need Alpine.js or Livewire?</dt>
-                                <dd class="mt-2 text-zinc-600 dark:text-zinc-400">No. The modal, dropdown and tabs use native HTML (dialog, details and radio buttons), so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through.</dd>
+                                <dd class="mt-2 text-zinc-600 dark:text-zinc-400">No. The modal and dropdown use native HTML (dialog and details) and the tabs use a few lines of inline JavaScript, so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through.</dd>
                             </div>
                                                     <div class="rounded-xl border border-zinc-200 p-5 dark:border-zinc-800">
                                 <dt class="font-semibold">Does it work with Tailwind CSS 3?</dt>

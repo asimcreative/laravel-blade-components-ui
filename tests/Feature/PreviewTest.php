@@ -57,7 +57,7 @@ class PreviewTest extends TestCase
     {
         $css = (string) file_get_contents(__DIR__.'/../../assets/preview.css');
 
-        foreach (['bg-brand-700', 'peer-checked\:block', 'backdrop\:bg-zinc-950', 'group-open\:rotate-180', '--color-brand-600'] as $needle) {
+        foreach (['bg-brand-700', 'aria-selected\:border-brand-600', 'backdrop\:bg-zinc-950', 'group-open\:rotate-180', '--color-brand-600'] as $needle) {
             $this->assertStringContainsString($needle, $css);
         }
     }

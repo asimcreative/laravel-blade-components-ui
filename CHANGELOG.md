@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-blade-components-ui` are documented
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.2 - 2026-12-17
+
+### Changed
+
+- Tabs follow the WAI-ARIA tabs pattern instead of CSS-only radio buttons: a `role="tablist"` (named by `label`) of `role="tab"` buttons with `aria-selected`, `aria-controls` and a roving `tabindex`, and `role="tabpanel"` panels with `aria-labelledby` and `tabindex="0"`. Left and Right arrows move between tabs and wrap (reversed in right-to-left text), Home and End jump to the first and last tab, and focus and selection move together. Switching uses an inline handler, or `data-ui-tabs` and `resources/js/blade-ui.js` in CSP-safe mode. The Blade API is unchanged (`name`, `label`, `tabs.tab` with `label`, `id`, `checked`); when no tab is `checked`, the first tab is now selected.
+
 ## 1.0.1 - 2026-12-16
 
 ### Added

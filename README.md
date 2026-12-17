@@ -10,7 +10,7 @@ Laravel Blade Components UI is a free, open-source kit of fourteen accessible Ta
 composer require asimcreative/laravel-blade-components-ui
 ```
 
-The modal, dropdown and tabs use native HTML (`<dialog>`, `<details>`, radio buttons), so there is no Alpine.js or other JavaScript library to install.
+The modal and dropdown use native HTML (`<dialog>`, `<details>`) and the tabs follow the WAI-ARIA tabs pattern with a small inline handler, so there is no Alpine.js or other JavaScript library to install.
 
 [![Laravel Blade Components UI preview page: Tailwind CSS 4 Blade components with a Blade code example and the installation steps](docs/screenshot.png)](https://asimcreative.github.io/laravel-blade-components-ui/)
 
@@ -46,7 +46,7 @@ The modal, dropdown and tabs use native HTML (`<dialog>`, `<details>`, radio but
 - Tailwind CSS 4: one `@import` line, a `brand` colour scale you can change in your own `@theme`
 - Dark mode on every component through Tailwind's `dark:` variant
 - Form fields read the `$errors` bag and `old()` input by themselves, including array names like `items[0][qty]`
-- No JavaScript framework: native `<dialog>` modal, `<details>` dropdown, CSS-only radio tabs
+- No JavaScript framework: native `<dialog>` modal, `<details>` dropdown, WAI-ARIA tabs with a small inline handler
 - Your attributes and classes merge in: `<x-ui::button class="w-full" wire:click="save">`
 - Publishable views to change any markup
 - Pagination component and a `ui::pagination` view for `$posts->links()`
@@ -220,9 +220,11 @@ A native `<details>` element: it opens with a click, Enter or Space, and closes 
 </x-ui::tabs>
 ```
 
-CSS-only: each tab is a radio button, so arrow keys move between tabs and it works with JavaScript turned off. Give each tab group on a page its own `name`, and mark one tab `checked`. Each tab gets the id `{name}-{label}` unless you pass `id`.
+The tabs follow the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/): a `role="tablist"` (named by `label`) holds `role="tab"` buttons with `aria-selected` and `aria-controls`, and each panel is a `role="tabpanel"` with `aria-labelledby` and `tabindex="0"`. Only the selected tab is in the Tab order (`tabindex="0"`, the others `-1`). Left and Right arrows move between tabs and wrap around (reversed in right-to-left text), Home and End jump to the first and last tab, and the tab that gets focus is selected straight away.
 
-Screen readers announce the tabs as a radio group, not as WAI-ARIA tabs (`role="tablist"`). The ARIA tabs pattern needs JavaScript for roving focus, which this component deliberately avoids.
+Give each tab group on a page its own `name`, and mark the tab to open first `checked`; without one, the first tab is selected. Each tab gets the id `{name}-{label}` unless you pass `id`, and its panel gets `{id}-panel`. Attributes and classes on `tabs.tab` go to its panel.
+
+Switching tabs needs JavaScript: a small inline handler on the tablist, or the bundled script in [CSP-safe mode](#content-security-policy). With JavaScript turned off, the selected tab's panel is still shown.
 
 ### Table
 
@@ -303,7 +305,7 @@ Published views live inside your app, so Tailwind's automatic source detection a
 
 ### Content Security Policy
 
-By default the modal, the dropdown and dismissible alerts use a few one-line inline event handlers (`onclick`, `onkeydown`, `onfocusout`). A Content Security Policy without `'unsafe-inline'` in `script-src` blocks them, and a nonce does not help: nonces apply to `<script>` elements, not to event handler attributes.
+By default the modal, the dropdown, the tabs and dismissible alerts use a few short inline event handlers (`onclick`, `onkeydown`, `onfocusout`). A Content Security Policy without `'unsafe-inline'` in `script-src` blocks them, and a nonce does not help: nonces apply to `<script>` elements, not to event handler attributes.
 
 For a strict CSP, turn on CSP-safe mode. The components then render `data-ui-*` attributes instead of inline handlers, and a small script that ships with the package adds the same behaviour:
 
@@ -316,7 +318,7 @@ BLADE_UI_CSP=true
 import '../../vendor/asimcreative/laravel-blade-components-ui/resources/js/blade-ui.js';
 ```
 
-Publish the config with `php artisan vendor:publish --tag=ui-config` if you prefer to set `csp` in `config/blade-ui.php`. Tabs, forms and everything else need no JavaScript in either mode.
+Publish the config with `php artisan vendor:publish --tag=ui-config` if you prefer to set `csp` in `config/blade-ui.php`. Forms and everything else need no JavaScript in either mode.
 
 ### Dark mode
 
@@ -331,7 +333,8 @@ Components use Tailwind's `dark:` variant, so they follow whatever dark mode set
 - Labels are tied to fields with `for`/`id`; hints and errors are linked with `aria-describedby`, and invalid fields get `aria-invalid`.
 - Required fields show a visual asterisk that is hidden from screen readers (the `required` attribute already announces it).
 - Visible focus rings on every interactive element (`focus-visible`).
-- The modal is a real modal dialog with a labelled title; the dropdown and tabs are built on elements browsers already make keyboard accessible.
+- The modal is a real modal dialog with a labelled title; the dropdown is built on an element browsers already make keyboard accessible.
+- Tabs follow the WAI-ARIA tabs pattern: `tablist`, `tab` and `tabpanel` roles, `aria-selected`, roving `tabindex`, and arrow, Home and End keys.
 - Pagination uses `aria-current="page"`, `rel="prev"`/`rel="next"` and screen-reader labels for the arrows.
 - Colour pairs were picked for WCAG AA contrast in both themes.
 
@@ -347,7 +350,7 @@ Laravel 12 and 13 on PHP 8.2 or newer, with Tailwind CSS 4. CI runs the tests on
 
 ### Do I need Alpine.js or Livewire?
 
-No. Nothing in the package needs JavaScript beyond a few one-line inline handlers on the modal, dropdown and alert (or the small bundled script in [CSP-safe mode](#content-security-policy)). It works fine alongside Alpine and Livewire if you use them.
+No. Nothing in the package needs JavaScript beyond a few short inline handlers on the modal, dropdown, tabs and alert (or the small bundled script in [CSP-safe mode](#content-security-policy)). It works fine alongside Alpine and Livewire if you use them.
 
 ### Can I use these components in Livewire?
 

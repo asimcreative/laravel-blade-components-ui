@@ -7,8 +7,8 @@ return [
     | CSP-safe mode
     |--------------------------------------------------------------------------
     |
-    | By default the modal, dropdown and dismissible alert use small inline
-    | event handlers (onclick, onkeydown, onfocusout). A Content Security
+    | By default the modal, dropdown, tabs and dismissible alert use small
+    | inline event handlers (onclick, onkeydown, onfocusout). A Content Security
     | Policy without 'unsafe-inline' for scripts blocks those handlers.
     |
     | Set this to true to render data-ui-* attributes instead and load
