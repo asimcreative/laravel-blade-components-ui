@@ -1,11 +1,6 @@
 # Laravel Blade Components UI
 
-[![CI](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml)
-[![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui)
-[![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui)
-[![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
-[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+[![CI](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com) [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
 
 **Tailwind CSS 4 Blade components for Laravel.** Fourteen accessible `<x-ui::*>` components (button, input, select, textarea, checkbox, alert, badge, card, modal, dropdown, table, pagination, tabs and avatar) with dark mode, validation errors and old input built in. The modal, dropdown and tabs use native HTML (`<dialog>`, `<details>`, radio buttons), so there is no Alpine.js or other JavaScript library to install.
 
@@ -334,20 +329,15 @@ Components use Tailwind's `dark:` variant, so they follow whatever dark mode set
 
 ## FAQ
 
-**Do I need Alpine.js or Livewire?**
-No. Nothing in the package needs JavaScript beyond a few one-line inline handlers on the modal, dropdown and alert (or the small bundled script in [CSP-safe mode](#content-security-policy)). It works fine alongside Alpine and Livewire if you use them.
+**Do I need Alpine.js or Livewire?** No. Nothing in the package needs JavaScript beyond a few one-line inline handlers on the modal, dropdown and alert (or the small bundled script in [CSP-safe mode](#content-security-policy)). It works fine alongside Alpine and Livewire if you use them.
 
-**Does it work with Tailwind CSS 3?**
-The classes are mostly compatible, but the setup (`@import`, `@source`, `@theme`) is Tailwind 4. For Tailwind 3, add the package views to `content` in `tailwind.config.js` and define a `brand` colour there.
+**Does it work with Tailwind CSS 3?** The classes are mostly compatible, but the setup (`@import`, `@source`, `@theme`) is Tailwind 4. For Tailwind 3, add the package views to `content` in `tailwind.config.js` and define a `brand` colour there.
 
-**Why does a component show without styles?**
-Tailwind did not scan the package views. Check that `ui.css` is imported in the CSS file your layout loads, and rebuild your assets.
+**Why does a component show without styles?** Tailwind did not scan the package views. Check that `ui.css` is imported in the CSS file your layout loads, and rebuild your assets.
 
-**Which browsers are supported?**
-Current versions of Chrome, Edge, Firefox and Safari. `<dialog>` and `<details>` have been supported by all of them for years. `closedby="any"` (backdrop click) is a progressive enhancement, and the modal also closes on backdrop click through its own handler.
+**Which browsers are supported?** Current versions of Chrome, Edge, Firefox and Safari. `<dialog>` and `<details>` have been supported by all of them for years. `closedby="any"` (backdrop click) is a progressive enhancement, and the modal also closes on backdrop click through its own handler.
 
-**Can I use these in Livewire components?**
-Yes. Use `wire:model` on the form components and `wire:click` on buttons; the attributes are passed through.
+**Can I use these in Livewire components?** Yes. Use `wire:model` on the form components and `wire:click` on buttons; the attributes are passed through.
 
 ## Building the preview page
 
