@@ -55,7 +55,7 @@ foreach ($sections as $id => $section) {
 
 $html = $app['view']->file($root.'/preview/index.blade.php', [
     'sections' => $sections,
-    'version' => '1.0.0',
+    'version' => '1.0.1',
 ])->render();
 
 // Tidy: no trailing spaces, at most one blank line in a row.

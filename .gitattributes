@@ -2,6 +2,7 @@
 
 /assets              export-ignore
 /bin                 export-ignore
+/docs                export-ignore
 /preview             export-ignore
 /tests               export-ignore
 /.editorconfig       export-ignore
