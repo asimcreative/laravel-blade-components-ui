@@ -7,7 +7,7 @@
     $faqs = [
         ['Is Laravel Blade Components UI free?', 'Yes. It is open source under the MIT License and installs from Packagist with composer require asimcreative/laravel-blade-components-ui.'],
         ['Which Laravel and PHP versions are supported?', 'Laravel 12 and 13 on PHP 8.2 or newer, with Tailwind CSS 4. CI runs the tests on PHP 8.2, 8.3 and 8.4 with Laravel 12 and on PHP 8.3 and 8.4 with Laravel 13.'],
-        ['Do I need Alpine.js or Livewire?', 'No. The modal, dropdown and tabs use native HTML (dialog, details and radio buttons), so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through.'],
+        ['Do I need Alpine.js or Livewire?', 'No. The modal and dropdown use native HTML (dialog and details) and the tabs use a few lines of inline JavaScript, so there is no JavaScript library to install. The components also work alongside Alpine.js and Livewire, and attributes such as wire:model and wire:click are passed through.'],
         ['Does it work with Tailwind CSS 3?', 'The classes are mostly compatible, but the setup (@import, @source, @theme) is Tailwind CSS 4. For Tailwind CSS 3, add the package views to content in tailwind.config.js and define a brand colour there.'],
         ['Can I use it with a strict Content Security Policy?', 'Yes. Turn on CSP-safe mode (BLADE_UI_CSP=true) and the components render data attributes instead of inline event handlers; a small bundled script adds the same behaviour from your own JavaScript bundle.'],
     ];

@@ -11,7 +11,8 @@ class CspModeTest extends TestCase
     private const INTERACTIVE = '<x-ui::modal.trigger target="m">Open</x-ui::modal.trigger>'
         .'<x-ui::modal id="m" title="T">Body<x-slot:footer><x-ui::modal.close>Cancel</x-ui::modal.close></x-slot:footer></x-ui::modal>'
         .'<x-ui::dropdown label="Menu"><x-ui::dropdown.item href="/a">A</x-ui::dropdown.item></x-ui::dropdown>'
-        .'<x-ui::alert dismissible>Saved</x-ui::alert>';
+        .'<x-ui::alert dismissible>Saved</x-ui::alert>'
+        .'<x-ui::tabs name="t"><x-ui::tabs.tab label="One">1</x-ui::tabs.tab><x-ui::tabs.tab label="Two">2</x-ui::tabs.tab></x-ui::tabs>';
 
     public function test_inline_handlers_are_rendered_by_default(): void
     {
@@ -33,6 +34,8 @@ class CspModeTest extends TestCase
         $this->assertStringContainsString('closedby="any"', $html);
         $this->assertStringContainsString('data-ui-dropdown', $html);
         $this->assertStringContainsString('data-ui-dismiss', $html);
+        $this->assertStringContainsString('role="tablist" data-ui-tabs', $html);
+        $this->assertStringContainsString('aria-selected="false" aria-controls="t-two-panel" tabindex="-1"', $html);
         $this->assertStringContainsString('>Cancel</button>', $html);
     }
 
@@ -49,7 +52,7 @@ class CspModeTest extends TestCase
     {
         $script = (string) file_get_contents(__DIR__.'/../../resources/js/blade-ui.js');
 
-        foreach (['data-ui-open', 'data-ui-close', 'data-ui-dismiss', 'data-ui-modal', 'data-ui-dropdown'] as $hook) {
+        foreach (['data-ui-open', 'data-ui-close', 'data-ui-dismiss', 'data-ui-modal', 'data-ui-dropdown', 'data-ui-tabs'] as $hook) {
             $this->assertStringContainsString($hook, $script);
         }
     }
