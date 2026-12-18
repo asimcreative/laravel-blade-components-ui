@@ -15,10 +15,14 @@
     $message = $message ?: null;
     $describedBy = trim(($hint ? $id.'-hint ' : '').($message ? $id.'-error' : ''));
 
+    // Browsers do not submit unchecked boxes, so when the form comes back with
+    // old input, a missing key means the user unchecked it.
+    $request = request();
+    $hasOldInput = $key && $request->hasSession() && $request->session()->hasOldInput();
     $old = $key ? old($key) : null;
-    $isChecked = $old === null
+    $isChecked = ! $hasOldInput && $old === null
         ? (bool) $checked
-        : (is_array($old) ? in_array((string) $value, array_map('strval', $old), true) : (string) $old === (string) $value);
+        : (is_array($old) ? in_array((string) $value, array_map('strval', $old), true) : $old !== null && (string) $old === (string) $value);
 @endphp
 
 <div class="flex gap-3">
