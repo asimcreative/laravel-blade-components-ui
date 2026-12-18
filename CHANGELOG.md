@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-blade-components-ui` are documented
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A checkbox the user unchecked is no longer shown checked again after a failed form submission. Browsers send nothing for an unchecked box, so with old input in the session the component fell back to its `checked` default. Now, when the request has old input, a missing value means unchecked; the default only applies on a fresh form. This also covers `name="days[]"` groups.
+
 ## 1.0.2 - 2026-12-17
 
 ### Changed

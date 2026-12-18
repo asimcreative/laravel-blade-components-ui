@@ -160,6 +160,25 @@ class FormComponentsTest extends TestCase
         $this->assertStringContainsString('id="ui-days-tue"', $html);
     }
 
+    public function test_a_checkbox_left_unchecked_stays_unchecked_after_a_failed_submit(): void
+    {
+        // The user unchecked "newsletter" and one of the "days[]" boxes, so the browser sent no
+        // "newsletter" key and only "tue"; the form comes back with the other fields as old input.
+        $this->app['session']->put('_old_input', ['name' => 'Asim', 'days' => ['tue']]);
+        $this->app['request']->setLaravelSession($this->app['session']->driver());
+
+        $this->assertDoesNotMatchRegularExpression('/\schecked/', $this->render('<x-ui::checkbox name="newsletter" checked />'));
+        $this->assertDoesNotMatchRegularExpression('/\schecked/', $this->render('<x-ui::checkbox name="days[]" value="mon" checked />'));
+        $this->assertMatchesRegularExpression('/name="days\[\]"\s+checked/', $this->render('<x-ui::checkbox name="days[]" value="tue" />'));
+    }
+
+    public function test_checkbox_default_applies_without_old_input(): void
+    {
+        $this->app['request']->setLaravelSession($this->app['session']->driver());
+
+        $this->assertMatchesRegularExpression('/name="newsletter"\s+checked/', $this->render('<x-ui::checkbox name="newsletter" checked />'));
+    }
+
     public function test_checkbox_unchecked_and_error(): void
     {
         $this->withViewErrors(['terms' => 'You must accept the terms.']);
