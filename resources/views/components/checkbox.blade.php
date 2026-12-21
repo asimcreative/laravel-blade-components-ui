@@ -9,7 +9,8 @@
 ])
 
 @php
-    $id ??= $name ? 'ui-'.preg_replace('/[^A-Za-z0-9_-]+/', '-', trim($name, '[]')).(str_ends_with($name, '[]') ? '-'.$value : '') : 'ui-'.uniqid();
+    // A space would split the id into two in aria-describedby, so the value's spaces become dashes.
+    $id ??= $name ? 'ui-'.preg_replace('/[^A-Za-z0-9_-]+/', '-', trim($name, '[]')).(str_ends_with($name, '[]') ? '-'.preg_replace('/\s+/u', '-', (string) $value) : '') : 'ui-'.uniqid();
     $key = $name ? trim(str_replace(['[]', '[', ']'], ['', '.', ''], $name), '.') : null;
     $message = $error ?? ($key && isset($errors) && $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->first($key) : null);
     $message = $message ?: null;
