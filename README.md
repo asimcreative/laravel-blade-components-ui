@@ -117,7 +117,7 @@ Shared props: `label`, `name`, `id` (defaults to `ui-{name}`), `hint`, `error`. 
 - **Errors:** the first message for the field is read from `$errors`, so after a failed `$request->validate()` the field turns red, gets `aria-invalid="true"` and shows the message. Pass `error="..."` to set it yourself.
 - **Old input:** the previous value comes back after a redirect with errors (passwords never do).
 - **Array names:** `name="items[0][qty]"` reads the `items.0.qty` error and old value.
-- **Select:** `options` is `value => label`, or `group => [value => label]` for `<optgroup>`. `selected` can be an array with `multiple`. You can also put your own `<option>` tags in the slot.
+- **Select:** `options` is `value => label`, or `group => [value => label]` for `<optgroup>`. `selected` is a value or a backed enum, or with `multiple` an array or a collection. You can also put your own `<option>` tags in the slot.
 
 ### Alert
 
