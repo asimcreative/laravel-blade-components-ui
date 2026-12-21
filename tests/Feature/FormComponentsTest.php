@@ -188,6 +188,19 @@ class FormComponentsTest extends TestCase
         $this->assertStringContainsString('id="ui-days-tue"', $html);
     }
 
+    public function test_checkbox_array_values_with_spaces_give_valid_ids(): void
+    {
+        $html = $this->render('<x-ui::checkbox name="cities[]" value="Dera Ghazi Khan" label="Dera Ghazi Khan" hint="Two days" />');
+
+        $this->assertStringContainsString('id="ui-cities-Dera-Ghazi-Khan" value="Dera Ghazi Khan"', $html);
+        $this->assertStringContainsString('<label for="ui-cities-Dera-Ghazi-Khan"', $html);
+        $this->assertStringContainsString('aria-describedby="ui-cities-Dera-Ghazi-Khan-hint"', $html);
+        $this->assertStringContainsString('<p id="ui-cities-Dera-Ghazi-Khan-hint"', $html);
+
+        // Other characters are allowed in an id, so Urdu values stay distinct.
+        $this->assertStringContainsString('id="ui-cities-ڈیرہ-غازی-خان"', $this->render('<x-ui::checkbox name="cities[]" value="ڈیرہ غازی خان" />'));
+    }
+
     public function test_a_checkbox_left_unchecked_stays_unchecked_after_a_failed_submit(): void
     {
         // The user unchecked "newsletter" and one of the "days[]" boxes, so the browser sent no
