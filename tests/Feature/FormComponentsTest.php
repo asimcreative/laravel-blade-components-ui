@@ -135,6 +135,34 @@ class FormComponentsTest extends TestCase
         $this->assertStringContainsString('multiple="multiple"', $html);
     }
 
+    public function test_a_multiple_select_left_empty_stays_empty_after_a_failed_submit(): void
+    {
+        // Nothing was chosen in "cities[]", so the browser sent no "cities" key at all.
+        $this->app['session']->put('_old_input', ['name' => 'Asim']);
+        $this->app['request']->setLaravelSession($this->app['session']->driver());
+
+        $options = ['options' => ['khi' => 'Karachi', 'lhr' => 'Lahore']];
+
+        $this->assertStringNotContainsString(' selected>', $this->render('<x-ui::select name="cities[]" multiple :options="$options" :selected="[\'khi\']" />', $options));
+        // A single select always sends a value, so a missing key still means "use the default".
+        $this->assertStringContainsString('value="khi" selected', $this->render('<x-ui::select name="city" :options="$options" selected="khi" />', $options));
+    }
+
+    public function test_select_accepts_a_collection_or_an_enum_as_the_selected_value(): void
+    {
+        $options = [1 => 'Admin', 2 => 'Editor', 3 => 'Guest'];
+
+        $html = $this->render('<x-ui::select name="roles[]" multiple :options="$options" :selected="$selected" />', ['options' => $options, 'selected' => collect([1, 3])]);
+
+        $this->assertStringContainsString('<option value="1" selected>Admin</option>', $html);
+        $this->assertStringContainsString('<option value="2" >Editor</option>', $html);
+        $this->assertStringContainsString('<option value="3" selected>Guest</option>', $html);
+
+        $html = $this->render('<x-ui::select name="role" :options="$options" :selected="$selected" />', ['options' => $options, 'selected' => Role::Editor]);
+
+        $this->assertStringContainsString('<option value="2" selected>Editor</option>', $html);
+    }
+
     public function test_select_with_slot_options(): void
     {
         $html = $this->render('<x-ui::select name="size"><option value="s">Small</option></x-ui::select>');
@@ -189,4 +217,10 @@ class FormComponentsTest extends TestCase
         $this->assertStringContainsString('You must accept the terms.', $html);
         $this->assertStringContainsString('aria-invalid="true"', $html);
     }
+}
+
+enum Role: int
+{
+    case Admin = 1;
+    case Editor = 2;
 }

@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- A `multiple` select with every option deselected got its `selected` default back after a failed form submission, because browsers send nothing for an empty multiple select. It now stays empty, like the checkbox.
+- Select: `selected` now also takes a collection (`$user->roles->pluck('id')`), which silently selected nothing before, and a backed enum, which threw an error.
 - A checkbox the user unchecked is no longer shown checked again after a failed form submission. Browsers send nothing for an unchecked box, so with old input in the session the component fell back to its `checked` default. Now, when the request has old input, a missing value means unchecked; the default only applies on a fresh form. This also covers `name="days[]"` groups.
 
 ## 1.0.2 - 2026-12-17

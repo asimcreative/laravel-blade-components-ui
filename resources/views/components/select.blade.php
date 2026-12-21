@@ -15,8 +15,16 @@
     $message = $error ?? ($key && isset($errors) && $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->first($key) : null);
     $message = $message ?: null;
     $describedBy = trim(($hint ? $id.'-hint ' : '').($message ? $id.'-error' : ''));
-    $current = $key ? old($key, $selected) : $selected;
-    $currentValues = array_map('strval', is_array($current) ? $current : ($current === null ? [] : [$current]));
+
+    // Browsers send nothing for a multiple select with no option chosen, so when
+    // the form comes back with old input, a missing key means "none selected".
+    $request = request();
+    $noneChosen = $key && $attributes->get('multiple') && $request->hasSession() && $request->session()->hasOldInput();
+    $current = $key ? old($key, $noneChosen ? [] : $selected) : $selected;
+    $currentValues = array_map(
+        fn ($item) => (string) ($item instanceof \BackedEnum ? $item->value : $item),
+        $current instanceof \Illuminate\Contracts\Support\Arrayable ? $current->toArray() : \Illuminate\Support\Arr::wrap($current),
+    );
 @endphp
 
 <div class="grid gap-1.5">
