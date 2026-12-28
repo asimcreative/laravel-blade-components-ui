@@ -4,7 +4,7 @@ Laravel Blade Components UI is a free, open-source kit of fourteen accessible Ta
 
 **[Live preview of every component](https://asimcreative.github.io/laravel-blade-components-ui/)**
 
-[![CI](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com) [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
+[![CI](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/laravel-blade-components-ui/actions/workflows/ci.yml) [![Latest Version](https://img.shields.io/packagist/v/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Total Downloads](https://img.shields.io/packagist/dt/asimcreative/laravel-blade-components-ui.svg)](https://packagist.org/packages/asimcreative/laravel-blade-components-ui) [![Laravel](https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com) [![Tailwind CSS 4](https://img.shields.io/badge/Tailwind%20CSS-4-38BDF8?style=flat-square)](https://tailwindcss.com) [![License: MIT](https://img.shields.io/badge/License-MIT-00dca0?style=flat-square)](LICENSE)
 
 ```bash
 composer require asimcreative/laravel-blade-components-ui
@@ -397,5 +397,7 @@ The tests render every component and check props, variants, slots, error and old
 ## License
 
 Released under the [MIT License](LICENSE).
+
+Not affiliated with or endorsed by Laravel or Tailwind Labs. Laravel and Tailwind CSS are trademarks of their respective owners.
 
 Built by [Asim Saleem](https://www.asimsaleem.dev).
