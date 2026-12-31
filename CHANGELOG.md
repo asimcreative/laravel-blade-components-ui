@@ -4,6 +4,12 @@ All notable changes to `asimcreative/laravel-blade-components-ui` are documented
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Input and textarea: a form with repeated fields such as `name="phones[]"` threw `htmlspecialchars(): Argument #1 ($string) must be of type string, array given` when it was shown again after a failed submission, because the old input for that name is the whole list. Such a field now shows the `value` (or slot) it was given. To restore what was typed, use indexed names such as `name="phones[0]"`.
+
 ## 1.0.3 - 2026-12-21
 
 ### Fixed

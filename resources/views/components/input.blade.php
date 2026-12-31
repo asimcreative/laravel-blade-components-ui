@@ -14,7 +14,9 @@
     $message = $error ?? ($key && isset($errors) && $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->first($key) : null);
     $message = $message ?: null;
     $describedBy = trim(($hint ? $id.'-hint ' : '').($message ? $id.'-error' : ''));
-    $value = $type === 'password' ? null : ($key ? old($key, $value) : $value);
+    $old = $key ? old($key, $value) : $value;
+    // For repeated name="phones[]" fields the old input is the whole list, so keep the given value.
+    $value = $type === 'password' ? null : (is_array($old) ? $value : $old);
 @endphp
 
 <div class="grid gap-1.5">
