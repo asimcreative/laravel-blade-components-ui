@@ -83,6 +83,20 @@ class FormComponentsTest extends TestCase
         $this->assertMatchesRegularExpression('/name="terms"\s+checked/', $this->render('<x-ui::checkbox name="terms" />'));
     }
 
+    public function test_repeated_array_fields_render_after_a_failed_submit(): void
+    {
+        $this->app['session']->put('_old_input', ['phones' => ['0300', '0321'], 'notes' => ['first']]);
+        $this->app['request']->setLaravelSession($this->app['session']->driver());
+
+        // old('phones') is the whole list, so each field keeps the value it was given.
+        $this->assertStringContainsString('value="0333"', $this->render('<x-ui::input name="phones[]" value="0333" />'));
+        $this->assertStringNotContainsString('value=', $this->render('<x-ui::input name="phones[]" />'));
+        $this->assertStringContainsString('>Saved</textarea>', $this->render('<x-ui::textarea name="notes[]">Saved</x-ui::textarea>'));
+
+        // An indexed name still reads its own old value.
+        $this->assertStringContainsString('value="0321"', $this->render('<x-ui::input name="phones[1]" />'));
+    }
+
     public function test_textarea(): void
     {
         $html = $this->render('<x-ui::textarea label="Address" name="address" rows="3" placeholder="House, street, city">Clifton, Karachi</x-ui::textarea>');

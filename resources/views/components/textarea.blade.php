@@ -14,7 +14,10 @@
     $message = $error ?? ($key && isset($errors) && $errors instanceof \Illuminate\Support\ViewErrorBag ? $errors->first($key) : null);
     $message = $message ?: null;
     $describedBy = trim(($hint ? $id.'-hint ' : '').($message ? $id.'-error' : ''));
-    $content = $key ? old($key, $value ?? (string) $slot) : ($value ?? (string) $slot);
+    $default = $value ?? (string) $slot;
+    $old = $key ? old($key, $default) : $default;
+    // For repeated name="notes[]" fields the old input is the whole list, so keep the given text.
+    $content = is_array($old) ? $default : $old;
 @endphp
 
 <div class="grid gap-1.5">
